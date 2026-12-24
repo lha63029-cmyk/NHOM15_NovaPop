@@ -1,0 +1,108 @@
+{
+  "name": "NovaPop V3.0 - Hội nhập Đơn hàng ERP ↔ Kế toán & Thông báo tự động",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "novapop-giao-hang",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "novapop-webhook-trigger",
+      "name": "Webhook Nhận đơn NovaPop",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-giao-hang"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nif (!body.id || !/^NP-\\d{4,10}$/.test(body.id) || !body.product || !Number.isInteger(body.quantity) || body.quantity <= 0) {\n  throw new Error('Dữ liệu đơn hàng NovaPop không hợp lệ');\n}\nreturn [{\n  json: {\n    id: body.id,\n    event: body.event || 'order.delivered',\n    product: body.product,\n    quantity: body.quantity,\n    amount: body.amount,\n    paid: Boolean(body.paid),\n    statusText: body.paid ? 'Đã thu tiền' : 'Ghi nhận công nợ phải thu',\n    deliveredAt: body.deliveredAt || new Date().toISOString(),\n    processedAt: new Date().toISOString(),\n    received: true\n  }\n}];"
+      },
+      "id": "novapop-validate-code",
+      "name": "Chuẩn hóa & Kiểm tra Chứng từ ERP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.paid }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "novapop-branch-paid",
+      "name": "Phân nhánh Đã thu / Công nợ",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [730, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const o = $input.first().json;\nreturn [{ json: { ...o, accountingLedger: 'TK 111/112 - Doanh thu đã thu ngay', summary: `Đã ghi sổ doanh thu ${o.id} (${o.amount} đ)` } }];"
+      },
+      "id": "novapop-paid-ledger",
+      "name": "Hạch toán Doanh thu Đã thu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [990, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const o = $input.first().json;\nreturn [{ json: { ...o, accountingLedger: 'TK 131 - Công nợ phải thu Đại lý', summary: `Đã lập phiếu theo dõi công nợ ${o.id} (${o.amount} đ)` } }];"
+      },
+      "id": "novapop-debt-ledger",
+      "name": "Lập phiếu Công nợ Đại lý",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [990, 410]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, id: $json.id, ledger: $json.accountingLedger, summary: $json.summary, syncedAt: $json.processedAt } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "novapop-respond-webhook",
+      "name": "Phản hồi Xác nhận về NovaPop 3D",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1260, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Nhận đơn NovaPop": {
+      "main": [[{ "node": "Chuẩn hóa & Kiểm tra Chứng từ ERP", "type": "main", "index": 0 }]]
+    },
+    "Chuẩn hóa & Kiểm tra Chứng từ ERP": {
+      "main": [[{ "node": "Phân nhánh Đã thu / Công nợ", "type": "main", "index": 0 }]]
+    },
+    "Phân nhánh Đã thu / Công nợ": {
+      "main": [
+        [{ "node": "Hạch toán Doanh thu Đã thu", "type": "main", "index": 0 }],
+        [{ "node": "Lập phiếu Công nợ Đại lý", "type": "main", "index": 0 }]
+      ]
+    },
+    "Hạch toán Doanh thu Đã thu": {
+      "main": [[{ "node": "Phản hồi Xác nhận về NovaPop 3D", "type": "main", "index": 0 }]]
+    },
+    "Lập phiếu Công nợ Đại lý": {
+      "main": [[{ "node": "Phản hồi Xác nhận về NovaPop 3D", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "project": "NovaPop Smart Industrial Campus V3.0 - Nhóm 15 CNTT 18-03 (Lê Hải Anh & Bùi Duy Khánh)"
+  }
+}

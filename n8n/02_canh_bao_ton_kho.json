@@ -1,0 +1,42 @@
+{
+  "name": "NovaPop WF2 - Cảnh báo tồn kho thấp (Kho C & Kho D)",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "novapop-canh-bao-ton-kho", "responseMode": "responseNode", "options": {} },
+      "id": "wf2-webhook",
+      "name": "Webhook Cảnh báo Tồn kho thấp",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-canh-bao-ton-kho"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst items = Array.isArray(b.items) ? b.items : [b];\nreturn [{ json: { received: true, workflow: 'low_stock_alert', alertCount: items.length, severity: items.length >= 2 ? 'KHAN_CAP' : 'CANH_BAO', safe_mode: b.safe_mode !== false, suggestion: 'Lập phiếu đề nghị nhập hàng từ NCC Miền Tây', processedAt: new Date().toISOString() } }];"
+      },
+      "id": "wf2-evaluate",
+      "name": "Đánh giá Mức độ Thiếu hàng & Đề xuất Nhập",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, workflow: 'low_stock_alert', severity: $json.severity, alertCount: $json.alertCount, suggestion: $json.suggestion } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "wf2-respond",
+      "name": "Phản hồi về NovaPop V4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Cảnh báo Tồn kho thấp": { "main": [[{ "node": "Đánh giá Mức độ Thiếu hàng & Đề xuất Nhập", "type": "main", "index": 0 }]] },
+    "Đánh giá Mức độ Thiếu hàng & Đề xuất Nhập": { "main": [[{ "node": "Phản hồi về NovaPop V4", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

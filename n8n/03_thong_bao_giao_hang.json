@@ -1,0 +1,42 @@
+{
+  "name": "NovaPop WF3 - Thông báo giao hàng thành công & Hạch toán",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "novapop-giao-hang", "responseMode": "responseNode", "options": {} },
+      "id": "wf3-webhook",
+      "name": "Webhook Giao hàng NovaPop",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-giao-hang"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nif (!b.id || !/^NP-\\d{4,10}$/.test(b.id)) throw new Error('Mã đơn không hợp lệ');\nreturn [{ json: { ...b, paid: Boolean(b.paid), ledger: b.paid ? 'TK 111/112 - Doanh thu đã thu' : 'TK 131 - Công nợ phải thu', received: true, processedAt: new Date().toISOString() } }];"
+      },
+      "id": "wf3-validate",
+      "name": "Kiểm tra & Phân loại Doanh thu / Công nợ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [490, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, workflow: 'order_delivered', id: $json.id, ledger: $json.ledger, processedAt: $json.processedAt } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "wf3-respond",
+      "name": "Phản hồi Xác nhận về NovaPop V4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Giao hàng NovaPop": { "main": [[{ "node": "Kiểm tra & Phân loại Doanh thu / Công nợ", "type": "main", "index": 0 }]] },
+    "Kiểm tra & Phân loại Doanh thu / Công nợ": { "main": [[{ "node": "Phản hồi Xác nhận về NovaPop V4", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "NovaPop WF1 - Tiếp nhận đơn hàng mới",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "novapop-don-hang-moi", "responseMode": "responseNode", "options": {} },
+      "id": "wf1-webhook",
+      "name": "Webhook Đơn hàng mới",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-don-hang-moi"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nif (!b.id || !b.qty || b.qty <= 0) throw new Error('Thiếu mã đơn hoặc số lượng không hợp lệ');\nreturn [{ json: { ...b, received: true, safe_mode: b.safe_mode !== false, routeAction: (b.shortage || 0) > 0 ? 'CAN_SAN_XUAT_BO_SUNG' : 'XUAT_KHO_NGAY', processedAt: new Date().toISOString() } }];"
+      },
+      "id": "wf1-validate",
+      "name": "Kiểm tra & Phân luồng Kho / Sản xuất",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "conditions": { "boolean": [{ "value1": "={{ $json.safe_mode }}", "value2": false }] }
+      },
+      "id": "wf1-safe-guard",
+      "name": "Kiểm tra Chế độ An toàn (Không gửi người thật khi test)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [730, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, workflow: 'order_created', id: $json.id, action: $json.routeAction, safe_mode: $json.safe_mode, processedAt: $json.processedAt } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "wf1-respond",
+      "name": "Phản hồi Xác nhận về NovaPop V4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1020, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Đơn hàng mới": { "main": [[{ "node": "Kiểm tra & Phân luồng Kho / Sản xuất", "type": "main", "index": 0 }]] },
+    "Kiểm tra & Phân luồng Kho / Sản xuất": { "main": [[{ "node": "Kiểm tra Chế độ An toàn (Không gửi người thật khi test)", "type": "main", "index": 0 }]] },
+    "Kiểm tra Chế độ An toàn (Không gửi người thật khi test)": {
+      "main": [
+        [{ "node": "Phản hồi Xác nhận về NovaPop V4", "type": "main", "index": 0 }],
+        [{ "node": "Phản hồi Xác nhận về NovaPop V4", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

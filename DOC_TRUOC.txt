@@ -1,0 +1,44 @@
+NHÓM 15 • CNTT 18-03
+NovaPop Smart Industrial Campus V3.0 (Bản Hoàn Thiện 4K · 5 Tầng · 40 NPC)
+Văn phòng AI 3D quản lý Công ty Cổ phần Nước giải khát NovaPop
+Sinh viên thực hiện: Lê Hải Anh và Bùi Duy Khánh
+
+CÁCH MỞ NHANH BẢN MÔ PHỎNG V3.0
+
+1. KHUYÊN DÙNG (1 CÚ ĐÚP CHUỘT):
+   Mở thư mục NovaPop-AI và nhấp đúp tệp CHAY_NOVAPOP.bat.
+   Tệp tự tìm Node.js, bật máy chủ http://localhost:3015 và tự mở trình duyệt
+   (khuyên mở bằng Microsoft Edge để nghe giọng AI tiếng Việt hay nhất).
+2. MỞ TRỰC TIẾP OFFLINE (không cần cài công cụ, không cần Internet hay CDN):
+   Mở NovaPop-AI\NovaPop.html bằng Chrome hoặc Edge hỗ trợ WebGL 2
+   (hoặc nhấp đúp MO_NOVAPOP.cmd).
+3. KỊCH BẢN ĐỌC THUYẾT TRÌNH TỪNG BƯỚC:
+   Mở tệp KICH_BAN_THUYET_TRINH.txt ngay trong thư mục này.
+
+ĐIỂM NỔI BẬT PHIÊN BẢN HOÀN THIỆN V3.0
+
+- Giao diện Minimalist Executive SaaS gọn 1 hàng điều khiển + Bảng Công cụ bật gọn,
+  đồ họa 4K / Full HD chống chói (Sky Dome GLSL + AgX + 4x MSAA + GTAO + CASSharpen).
+- Khu công nghiệp Thông minh 120m x 90m (7 khu A-G), nổi bật với Tháp Trụ sở 5 tầng
+  xuyên kính (Studio Media T3, Chuỗi cung ứng B2B T4, Phòng HĐQT & Sky Lounge T5),
+  Thang máy kính chạy lên xuống thật T1-T5, cắt từng tầng T1-T5, Tách trọn 5 tầng
+  và Trực thăng NovaPop cất cánh bay tuần tra 7 phân khu.
+- 40 nhân sự 3D (Chiikawa, Hachiware, Usagi) di chuyển A* tránh vật cản, hiển thị
+  bong bóng trạng thái trên đầu, tự bung ô khi trời mưa trong 4 mùa Xuân-Hạ-Thu-Đông.
+- Phòng Họp Ban Điều Hành 40 chỗ & 8 Kịch bản Họp doanh nghiệp do TGĐ Lê Hải Anh
+  chủ trì: hội thoại 3 lượt, đèn người phát biểu, máy chiếu ERP live, Nghị quyết 1 chạm.
+- Nút "Tự trình bày" 1 chạm tự động chạy trọn 17 phân cảnh (tất cả tính năng 3D,
+  5 trang ERP, Sơ đồ Hội nhập động & Trợ lý AI Nova) kèm Giọng MC AI tiếng Việt.
+- Đầy đủ ERP, BI & Hội nhập n8n: Đơn hàng, Kho thành phẩm & MRP/BOM Khu C,
+  40 Nhân sự KPI, Đại lý & Công nợ, Báo cáo Donut SVG, In Hóa đơn VAT 8% PDF,
+  Sơ đồ Kiến trúc Hội nhập chạy động, Sao lưu JSON, tệp novapop_n8n_workflow.json
+  sẵn sàng Import vào n8n và 21/21 bài kiểm thử tự động đạt.
+
+CẤU TRÚC THƯ MỤC
+
+KICH_BAN_THUYET_TRINH.txt Kịch bản đọc thuyết trình từng bước + 12 câu hỏi phản biện
+NovaPop-AI                Dự án chính (V3.0 hoàn thiện + NovaPop.html + CHAY_NOVAPOP.bat
+                          + novapop_n8n_workflow.json)
+SOURCE\Claw3D-main        Mã nguồn tham khảo văn phòng 3D & thuật toán A*
+SOURCE\pixel-agents-main  Mã nguồn tham khảo cơ chế chớp mắt
+SOURCE\ai_agents_az-main  Mã nguồn tham khảo quy trình tự động hóa n8n

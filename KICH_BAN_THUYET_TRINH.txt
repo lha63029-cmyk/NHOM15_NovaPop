@@ -1,0 +1,291 @@
+================================================================================
+  KỊCH BẢN THUYẾT TRÌNH BẢO VỆ ĐỒ ÁN TỪNG BƯỚC (ĐỌC TRỰC TIẾP TRƯỚC HỘI ĐỒNG)
+================================================================================
+Đề tài  : Văn phòng AI 3D quản lý Công ty Cổ phần Nước giải khát NovaPop
+Phiên bản: NovaPop Smart Industrial Campus V3.0 (Bản Hoàn Thiện 4K Offline)
+Môn học : Hội nhập và Quản trị phần mềm doanh nghiệp
+Nhóm 15 : Lê Hải Anh & Bùi Duy Khánh — Lớp CNTT 18-03
+Thời lượng: 6 – 8 phút (linh hoạt 1 người đọc hết hoặc 2 người chia đôi)
+
+--------------------------------------------------------------------------------
+PHẦN 0 · CHUẨN BỊ TRƯỚC KHI LÊN THUYẾT TRÌNH (30 GIÂY — KHÔNG ĐỌC PHẦN NÀY)
+--------------------------------------------------------------------------------
+1. Nhấp đúp tệp: NovaPop-AI\CHAY_NOVAPOP.bat
+   (Nếu máy phòng chiếu không có Node.js -> mở thẳng NovaPop-AI\NovaPop.html).
+2. Khuyên dùng trình duyệt MICROSOFT EDGE để giọng AI tiếng Việt đọc mượt nhất.
+3. Kiểm tra nhanh:
+   - Nếu bạn muốn TỰ ĐỌC lời thuyết trình -> bấm nút "Giọng AI" góc trên phải
+     để chuyển sang "Tắt tiếng" (tránh giọng máy nói đè giọng mình).
+   - Nếu bạn muốn MÁY TỰ ĐỌC thay mình -> để nút "Giọng AI" ở trạng thái BẬT,
+     bấm 1 nút "Tự trình bày" là hệ thống tự chạy trọn 17 phân cảnh!
+4. Nếu vừa chạy thử trước đó -> bấm "N15" (góc phải trên) -> "Khôi phục dữ liệu mẫu"
+   để số liệu đơn hàng, tồn kho về trạng thái đẹp ban đầu.
+
+================================================================================
+PHẦN 1 · MỞ ĐẦU & GIỚI THIỆU TỔNG QUAN (Khoảng 1 phút — Gợi ý: Lê Hải Anh)
+================================================================================
+
+[BƯỚC 1] Đứng ở màn hình mặc định "Văn phòng 3D" (góc nhìn Toàn cảnh 120x90m).
+         Kéo chuột xoay nhẹ mô hình 360 độ cho thầy cô nhìn tổng thể.
+
+[LỜI ĐỌC]:
+"Em xin kính chào quý thầy cô và các bạn.
+Em là Lê Hải Anh, đại diện Nhóm 15 lớp CNTT 18-03 cùng bạn Bùi Duy Khánh.
+Hôm nay, nhóm em xin trình bày đồ án môn Hội nhập và Quản trị phần mềm doanh nghiệp
+với đề tài: Văn phòng AI 3D quản lý Công ty Cổ phần Nước giải khát NovaPop —
+phiên bản Smart Industrial Campus V3.0.
+
+Thưa thầy cô, thay vì xây dựng một phần mềm quản trị doanh nghiệp chỉ có bảng biểu
+và con số khô khan, nhóm em phát triển mô hình Bản sao số — Digital Twin 3D kết hợp
+trực tiếp với hệ thống ERP, Trợ lý AI và cổng tự động hóa n8n.
+Toàn bộ ứng dụng chạy 100% cục bộ bằng WebGL Three.js, không phụ thuộc Internet
+hay dịch vụ trả phí.
+
+Như thầy cô đang thấy trên màn hình, khuôn viên công ty được quy hoạch chuẩn
+120 mét nhân 90 mét, tương đương 10.800 mét vuông, gồm 7 phân khu độc lập từ A đến G:
+- Khu G phía trước có 2 cổng tách luồng hoàn toàn: Cổng chính cho khách và nhân viên,
+  Cổng Logistics bên phải dành riêng cho xe tải; kèm quảng trường lon NovaPop khổng lồ,
+  đài phun nước, cột cờ và bãi đỗ xe tích hợp trạm sạc xe điện năng lượng mặt trời.
+- Khu A là Tháp Trụ sở Tập đoàn 5 tầng.
+- Khu B là Nhà máy Sản xuất Thông minh 3 dây chuyền và 2 cánh tay Robot.
+- Khu C là Kho Nguyên vật liệu quản lý định mức BOM, nối cầu kính sang Nhà máy.
+- Khu D là Kho Thành phẩm 4 tầng và Khu E là Trung tâm Logistics có bùng binh xe tải.
+- Khu F là Khu Sinh hoạt công viên và Căn tin nhân viên.
+- Ngoài mặt tiền đại lộ còn có 4 cửa hàng Đại lý đối tác thật của công ty."
+
+================================================================================
+PHẦN 2 · KHÁM PHÁ THÁP TRỤ SỞ 5 TẦNG & PHÒNG HỌP 40 NHÂN SỰ (1.5 phút)
+================================================================================
+
+[BƯỚC 2] Bấm nút "Hành chính" (góc trên trái khung 3D), rồi bấm "Tách 5T".
+         Sau đó bấm lần lượt các nút "T5" -> "T3" ở thanh dọc bên trái (TM·T1..T5).
+
+[LỜI ĐỌC]:
+"Điểm nhấn kiến trúc của dự án là Khu A — Tháp Trụ sở Tập đoàn 5 tầng xuyên kính.
+Ở giữa phía sau tòa nhà có thang máy kính chạy lên xuống thực tế từ Tầng 1 đến Tầng 5,
+hiển thị vị trí tầng trực tiếp trên thanh điều khiển bên trái.
+
+Khi em bấm nút Tách 5 tầng, toàn bộ 5 tầng kiến trúc, nội thất và nhân sự đang làm việc
+bên trong sẽ tách thẳng đứng đồng bộ để quan sát cùng lúc:
+- Tầng 1 gồm Sảnh lễ tân, Showroom 4 hương vị, Phòng Kinh doanh và Chăm sóc khách hàng.
+- Tầng 2 gồm Phòng Tổng Giám đốc Lê Hải Anh, Phòng Họp 40 chỗ, Kế toán, Nhân sự,
+  Marketing và Trung tâm Điều hành AI có màn hình Dashboard cập nhật số liệu thật.
+- Bấm nhanh Tầng 3, Tầng 4, Tầng 5 sẽ cắt mái soi cận cảnh: Studio Media quay quảng cáo
+  và Trung tâm Dữ liệu BI ở tầng 3; Phòng Chuỗi cung ứng B2B ở tầng 4; và Phòng Phó Chủ tịch
+  Hội đồng Quản trị Bùi Duy Khánh trang bị 3 màn hình cong cùng Sky Lounge ở tầng 5."
+
+--------------------------------------------------------------------------------
+
+[BƯỚC 3] Bấm nút "Họp 40" trên thanh 3D.
+         Đợi 2 giây cho nhân viên di chuyển về Phòng Họp Tầng 2, rồi bấm "Tập hợp ngay".
+         Chỉ vào danh sách 8 kịch bản họp, máy chiếu trực tiếp và đèn người phát biểu.
+         Sau đó bấm "Kết thúc" (ở góc phải thanh họp) để giải tán nhân viên về bộ phận.
+
+[LỜI ĐỌC]:
+"Tiếp theo, em xin trình diễn tính năng Phòng Họp Ban Điều Hành thông minh.
+Khi em bấm nút Họp 40, toàn bộ 40 nhân sự từ 7 khu vực và 5 tầng sẽ tự động tìm đường
+bằng thuật toán A sao và đi thang máy tập trung về 40 chỗ ngồi trong Phòng Họp Tầng 2
+do Tổng Giám đốc Lê Hải Anh chủ trì.
+
+Hệ thống hỗ trợ tới 8 kịch bản họp doanh nghiệp như: Họp giao ban toàn công ty,
+Họp khẩn đơn hàng và tồn kho BOM, Họp sản xuất QC, Họp tài chính n8n hay Hội nghị khách hàng.
+Máy chiếu 3D trong phòng tự động cập nhật biểu đồ đúng chuyên đề họp, có vòng sáng định vị
+người đang phát biểu 3 lượt, hiệu ứng vỗ tay chúc mừng, nút thực thi Nghị quyết 1 chạm
+và nút xuất Biên bản họp tự động sang Trợ lý AI Nova."
+
+================================================================================
+PHẦN 3 · VẬN HÀNH CHUỖI CUNG ỨNG KHÉP KÍN TRÊN 3D (1.5 phút — Gợi ý: Bùi Duy Khánh)
+================================================================================
+
+[BƯỚC 4] Nhìn sang cột phải "Điều phối đơn hàng" (đơn mẫu NP-1007: 60 thùng Nova Cola
+         cho Đại lý Minh Phát). Chọn tốc độ "4×" ở thanh dưới khung 3D.
+         Bấm nút "Bắt đầu xử lý" trên cột phải.
+         (Trong lúc đơn chạy, bấm lần lượt: "Mở mái" -> "Nhà máy" -> "Kho vận" ->
+          mở "Công cụ" -> "Theo dõi Xe tải").
+
+[LỜI ĐỌC]:
+"Em là Bùi Duy Khánh, xin tiếp tục trình bày phần lõi quan trọng nhất của đồ án:
+Sự đồng bộ chặt chẽ giữa nghiệp vụ ERP và hoạt ảnh 3D theo thời gian thực.
+
+Em sẽ kích hoạt xử lý trực tiếp đơn hàng NP-1007 gồm 60 thùng Nova Cola cho Đại lý Minh Phát:
+- Bước 1 — Tiếp nhận đơn: Nhân viên Kinh doanh xác nhận đơn và kiểm tra tồn kho tại Khu D.
+- Bước 2 — Kiểm kho & Tính thiếu hụt: Hiện kho có 36 thùng, thiếu đúng 24 thùng.
+  Hệ thống lập lệnh sản xuất bổ sung ĐÚNG 24 thùng, tuyệt đối không sản xuất dư thừa.
+- Bước 3 — Sản xuất & Tự động trừ BOM: Em chuyển góc nhìn sang Nhà máy Khu B.
+  Cả 3 dây chuyền đóng lon, đóng chai PET, đóng thùng cùng 2 cánh tay Robot 3 khớp
+  bắt đầu chạy liên tục đúng màu tím của sản phẩm Nova Cola. Đồng thời hệ thống tự động
+  khấu trừ định mức nguyên vật liệu như vỏ lon, đường mía, hương liệu tại Kho Khu C.
+- Bước 4 — Xuất kho Khu D: 2 xe nâng điện luân chuyển pallet thành phẩm ra Dock 01,
+  số thùng hàng 3D trên kệ A01 đến D02 tự động cập nhật khớp 100% với sổ kho.
+- Bước 5 — Giao hàng Khu E: Em bật camera Theo dõi Xe tải. Xe tải biển số 65C-150.26
+  chạy qua bùng binh, qua barrier Cổng Logistics ra đại lộ và dừng giao đúng trước cửa
+  Đại lý Minh Phát. Khi giao xong, Kế toán tự động ghi nhận doanh thu đúng 1 lần duy nhất
+  và lưu công nợ minh bạch."
+
+--------------------------------------------------------------------------------
+
+[BƯỚC 5] Bấm nút "Thoát" (trên thanh theo dõi xe tải), bấm "Mở mái" để đóng mái lại.
+         Chọn mùa "Thu" + bấm nút "Mưa" (thanh dưới khung 3D), rồi bấm nút "Trực thăng".
+         Ngắm 3–4 giây trực thăng bay vòng 7 phân khu rồi bấm lại "Trực thăng" để hạ cánh.
+         Tắt "Mưa", chuyển về "Hạ", bấm thử nút "Đêm" 2 giây rồi quay lại "Ngày".
+
+[LỜI ĐỌC]:
+"Ngoài dây chuyền sản xuất, mô hình còn mô phỏng môi trường sống động gồm 4 mùa
+Xuân, Hạ, Thu, Đông và hiệu ứng mưa rào — thầy cô có thể thấy 40 nhân sự ngoài trời
+tự động bung ô che mưa và hiển thị bong bóng trạng thái công việc trên đầu.
+Hệ thống cũng có chế độ Trực thăng cất cánh bay tuần tra toàn cảnh 7 phân khu
+từ bãi đáp chữ H trên nóc Tháp 5 tầng, cùng chế độ Ban đêm Neon bật sáng toàn bộ
+hệ thống đèn đường, biển hiệu thương hiệu và bầu trời sao."
+
+================================================================================
+PHẦN 4 · CÁC PHÂN HỆ ERP, HỘI NHẬP n8n & TRỢ LÝ AI NOVA (2 phút)
+================================================================================
+
+[BƯỚC 6] Bấm lần lượt các tab trên thanh menu đầu trang:
+         1) Tab "Đơn hàng" -> chỉ bộ lọc trạng thái, bấm thử "In phiếu" của 1 đơn đã giao, rồi đóng.
+         2) Tab "Kho & sản xuất" -> chỉ khung phân tích năng lực MRP/BOM Khu C & 2 bảng nhật ký.
+         3) Tab "Nhân sự" -> chỉ danh sách 40 nhân sự, KPI & nút "Tìm 3D" / "Giao việc".
+         4) Tab "Đại lý" -> chỉ xếp hạng đối tác, công nợ & nút "Thu tiền ngay".
+
+[LỜI ĐỌC]:
+"Tiếp theo, em xin đi nhanh qua 5 phân hệ quản trị ERP chuẩn doanh nghiệp:
+- Tại trang Đơn hàng: theo dõi trọn vòng đời đơn, lọc nhanh, xuất CSV và hỗ trợ in
+  Phiếu xuất kho kiêm Hóa đơn VAT 8% dưới dạng PDF.
+- Tại trang Kho và Sản xuất: hiển thị năng lực sản xuất tối đa theo định mức BOM Khu C,
+  tự động cảnh báo nguyên liệu điểm nghẽn, có nút Nhập bù tự động 1 chạm và lưu đầy đủ
+  2 nhật ký biến động thành phẩm và nguyên vật liệu.
+- Tại trang Nhân sự: quản lý 40 nhân sự với thanh chỉ số KPI, cho phép bấm Tìm 3D
+  để camera bám theo nhân viên đó hoặc giao nhiệm vụ di chuyển bằng A sao.
+- Tại trang Đại lý: theo dõi doanh thu, xếp hạng đối tác VIP và thu hồi công nợ 1 chạm."
+
+--------------------------------------------------------------------------------
+
+[BƯỚC 7] Bấm tab "Báo cáo".
+         Chỉ biểu đồ 4 hương vị, biểu đồ tròn Donut theo Đại lý, bảng Nhật ký Hội nhập n8n.
+         Bấm nút "Đối soát nhanh" (nếu có đơn chờ), rồi bấm nút "Sơ đồ Hội nhập".
+
+[LỜI ĐỌC]:
+"Tại trang Báo cáo Quản trị BI, hệ thống trực quan hóa doanh thu theo 4 hương vị
+và biểu đồ tròn Donut tỷ trọng theo Đại lý, hỗ trợ in báo cáo PDF và đối soát hàng loạt.
+
+Đặc biệt, để thể hiện rõ kiến thức môn Hội nhập phần mềm doanh nghiệp, nhóm em xây dựng
+Sơ đồ Kiến trúc Hội nhập trực quan ngay trong ứng dụng. Sơ đồ cho thấy luồng dữ liệu
+một chiều chuẩn sạch xuyên suốt 6 phân hệ từ Kinh doanh, Kiểm kho, BOM, Nhà máy,
+Logistics tới Kế toán, đồng bộ thời gian thực với mô hình 3D và gửi chứng từ đơn đã giao
+qua máy chủ cục bộ POST /api/n8n sang cổng Webhook n8n ở cổng 5678.
+Nhóm em cũng đã thiết kế sẵn tệp novapop_n8n_workflow.json gồm 6 node đầy đủ
+từ nhận Webhook, kiểm tra hợp lệ, phân nhánh hạch toán Đã thu hay Công nợ rồi phản hồi
+xác nhận ngược về NovaPop 3D — có thể tải trực tiếp ngay tại nút màu tím trên màn hình."
+
+--------------------------------------------------------------------------------
+
+[BƯỚC 8] Đóng Sơ đồ Hội nhập -> quay về tab "Văn phòng 3D".
+         Bấm thẻ màu tối "Trợ lý Nova" (góc dưới phải).
+         Bấm gợi ý "Báo cáo tổng quan CEO" -> sau đó bấm "Đặt 50 thùng cam cho Tây Đô".
+         Chỉ vào nút "Mở đơn nháp & Lưu" (không cần lưu nếu không muốn), rồi đóng hộp thoại.
+
+[LỜI ĐỌC]:
+"Cuối cùng là Trợ lý AI Điều hành Nova hoạt động hoàn toàn cục bộ bằng bộ phân loại
+tiếng Việt kết hợp truy vấn dữ liệu ERP trực tiếp.
+Khi em bấm Báo cáo tổng quan CEO, trợ lý lập tức tổng hợp doanh thu, tồn kho,
+năng lực nguyên liệu BOM và công nợ hiện tại. Khi nhập yêu cầu tự nhiên như
+'Đặt 50 thùng cam cho Tây Đô', AI tự nhận diện đúng sản phẩm, số lượng, đại lý
+và tạo sẵn đơn nháp chờ người quản lý xác nhận."
+
+================================================================================
+PHẦN 5 · KẾT THÚC & LỜI CẢM ƠN (20 giây)
+================================================================================
+
+[BƯỚC 9] Đóng hộp thoại, để toàn cảnh 3D sáng đẹp (hoặc bấm nút "Đêm" cho ấn tượng).
+
+[LỜI ĐỌC]:
+"Ngoài ra, hệ thống còn có chức năng sao lưu và khôi phục dữ liệu ERP dạng JSON ở nút N15,
+và đã vượt qua toàn bộ 21/21 bài kiểm thử tự động về nghiệp vụ kho, không cộng trùng
+doanh thu, thuật toán tìm đường A sao, định mức BOM và workflow n8n.
+Nếu thầy cô muốn xem lại tổng thể một cách tự động, hệ thống cũng có nút 'Tự trình bày'
+tự chạy trọn 17 phân cảnh kèm giọng thuyết minh AI.
+
+Bài trình bày của Nhóm 15 — Lê Hải Anh và Bùi Duy Khánh xin được kết thúc tại đây.
+Chúng em xin trân trọng cảm ơn quý thầy cô đã lắng nghe và rất mong nhận được
+những góp ý quý báu từ thầy cô ạ!"
+
+================================================================================
+PHỤ LỤC · 12 CÂU HỎI PHẢN BIỆN THẦY CÔ HAY HỎI & CÁCH TRẢ LỜI CHẮC ĐIỂM
+================================================================================
+
+Câu 1: "Hệ thống của các em thể hiện tính HỘI NHẬP phần mềm doanh nghiệp ở chỗ nào?"
+-> Trả lời: Thể hiện ở 3 tầng hội nhập:
+   (1) Hội nhập nội bộ ERP: 6 phân hệ (Kinh doanh, Kho TP, Kho NVL BOM, Sản xuất,
+       Logistics, Kế toán) dùng chung 1 nguồn dữ liệu duy nhất trong src/model.js,
+       cập nhật đồng bộ không trùng lặp.
+   (2) Hội nhập ERP với Digital Twin 3D & AI: mọi biến động tồn kho, sản xuất, đơn hàng
+       phản ánh tức thì lên kệ kho 3D, dây chuyền, xe tải, màn hình Dashboard và Trợ lý AI.
+   (3) Hội nhập hệ thống ngoài qua n8n: máy chủ server.mjs cung cấp API POST /api/n8n
+       gửi JSON chuẩn hóa sang Webhook n8n (tệp novapop_n8n_workflow.json) để tự động
+       hạch toán và lưu Nhật ký hội nhập.
+
+Câu 2: "Làm sao đảm bảo KHÔNG xuất âm kho, KHÔNG sản xuất dư và KHÔNG cộng doanh thu 2 lần?"
+-> Trả lời: Nhóm em kiểm soát trực tiếp ở tầng nghiệp vụ src/model.js và đã viết bài test
+   tự động chạy thử 300 đơn hàng liên tiếp (tests/business.test.mjs):
+   - Chỉ tính sản xuất phần thiếu = max(0, số lượng đặt - tồn kho hiện có).
+   - Khi tạm dừng, lưu localStorage và tải lại, cờ trạng thái đảm bảo mỗi bước chỉ trừ
+     kho và cộng doanh thu đúng 1 lần khi đơn chuyển sang giai đoạn 6 (Đã giao).
+   - Chặn xử lý đồng thời 2 đơn trên cùng dây chuyền và chặn hủy đơn đã xuất xưởng.
+
+Câu 3: "Nhân vật 3D di chuyển thế nào? Có đi xuyên tường hay đâm nhau không?"
+-> Trả lời: 40 nhân sự di chuyển trên lưới 120x90 ô bằng thuật toán tìm đường A*
+   (src/navigation.ts kế thừa từ Claw3D), đánh dấu tường của 5 tòa nhà, bùng binh,
+   đài phun nước làm vật cản và chỉ mở đường tại đúng các cửa ra vào, cầu nối;
+   ngoài ra có lực tách mềm giữa các NPC cùng tầng để hạn chế đi xuyên qua nhau.
+
+Câu 4: "Nếu tắt Internet hoàn toàn thì web có chạy được 3D không?"
+-> Trả lời: Chạy 100% bình thường ạ. Toàn bộ Three.js, font chữ Inter, các mô hình GLB
+   (bàn ghế, nhân vật Chiikawa & Friends), texture và ánh sáng môi trường IBL đều được
+   build.mjs đóng gói cục bộ vào duy nhất tệp NovaPop.html (khoảng 2.1 MB), không gọi
+   bất kỳ CDN hay API trả phí nào.
+
+Câu 5: "Đồ họa 3D nặng như vậy có bị lag trên laptop thường không?"
+-> Trả lời: Nhóm em tối ưu bằng cách gộp lưới tĩnh (batch/InstancedMesh), dùng chung
+   geometry/material/texture, dùng delta-time cho mọi chuyển động và làm 4 mức đồ họa
+   (Thấp 22 NPC -> Trung bình 34 NPC -> Full HD -> 4K Sắc nét 40 NPC) ngay trong nút
+   Công cụ để máy cấu hình nào cũng đạt 30-60 FPS.
+
+Câu 6: "Định mức BOM Khu C hoạt động ra sao?"
+-> Trả lời: Mỗi thùng nước 24 lon có định mức nguyên liệu cố định (vỏ lon, đường mía,
+   nước tinh khiết, CO2, hương liệu). Khi Nhà máy hoàn tất sản xuất N thùng thiếu,
+   hệ thống tự nhân định mức để trừ kho Khu C, ghi nhật ký BOM, tính số thùng sản xuất
+   tối đa còn lại và chỉ rõ nguyên liệu điểm nghẽn để người quản lý bấm Nhập bù 1 chạm.
+
+Câu 7: "Trợ lý AI Nova có dùng API ChatGPT hay mất phí không?"
+-> Trả lời: Không ạ. Trợ lý AI Nova chạy 100% cục bộ bằng thuật toán phân loại ý định
+   Naive Bayes + chuẩn hóa tiếng Việt không dấu kết hợp trích xuất thực thể (số thùng,
+   hương vị, tên đại lý) để truy vấn trực tiếp dữ liệu ERP hiện tại.
+
+Câu 8: "Giọng lồng tiếng AI hoạt động thế nào?"
+-> Trả lời: Dùng Web Speech API tích hợp sẵn của trình duyệt (src/voice.js), tự xếp hạng
+   chọn giọng tiếng Việt tự nhiên nhất trên máy (như Hoài My / Nam Minh của Edge),
+   chuẩn hóa số tiền Việt Nam và các từ viết tắt ERP (TGĐ, BOM, n8n, KPI) trước khi đọc.
+
+Câu 9: "Nhóm em kế thừa gì từ thư mục SOURCE và tự phát triển thêm những gì?"
+-> Trả lời: Giữ nguyên vẹn thư mục SOURCE để tham khảo: học thuật toán A* từ Claw3D,
+   cơ chế chớp mắt tự nhiên từ Pixel Agents và cấu trúc workflow từ ai_agents_az.
+   Toàn bộ kiến trúc Campus 120x90m 7 phân khu, Tháp 5 tầng, 40 NPC, 3 dây chuyền Robot,
+   Phòng Họp 8 kịch bản, 4 mùa thời tiết, ERP/MRP/BOM/BI, Giọng AI, Tự trình bày 17 cảnh
+   và 21 bài kiểm thử đều được nhóm tự thiết kế và lập trình trong NovaPop-AI.
+
+Câu 10: "Dữ liệu lưu ở đâu? F5 tải lại trang có mất đơn hàng vừa tạo không?"
+-> Trả lời: Lưu tự động trong localStorage của trình duyệt (khóa novapop-15-v1) nên F5
+   không bị mất; đồng thời có chức năng Xuất/Nhập sao lưu toàn bộ ERP ra tệp .json
+   (có kiểm tra hợp lệ dữ liệu) và xuất CSV để mang sang máy khác.
+
+Câu 11: "Quy trình kết nối thực tế với n8n khi chạy trên máy thầy sẽ làm thế nào?"
+-> Trả lời: Chỉ cần chạy n8n cục bộ ở cổng 5678, chọn Import from File tệp
+   novapop_n8n_workflow.json có sẵn trong thư mục NovaPop-AI, bật Active, rồi mở
+   NovaPop qua CHAY_NOVAPOP.bat (cổng 3015) và bấm 'Gửi sang n8n cục bộ' trong chi tiết
+   đơn hàng đã giao. Nếu chưa mở n8n, ứng dụng vẫn hỗ trợ 'Đối soát mô phỏng' an toàn.
+
+Câu 12: "Hướng phát triển tiếp theo của đồ án nếu triển khai thực tế doanh nghiệp?"
+-> Trả lời: Kết nối cơ sở dữ liệu tập trung PostgreSQL/ERP thực tế (như Odoo/SAP),
+   gắn cảm biến IoT MQTT từ dây chuyền thật lên mô hình 3D, phân quyền đăng nhập theo
+   từng phòng ban và mở rộng mô hình dự báo nhu cầu bán hàng bằng Machine Learning.
+================================================================================

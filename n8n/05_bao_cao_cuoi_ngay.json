@@ -1,0 +1,42 @@
+{
+  "name": "NovaPop WF5 - Tổng hợp báo cáo doanh thu cuối ngày",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "novapop-bao-cao-ngay", "responseMode": "responseNode", "options": {} },
+      "id": "wf5-webhook",
+      "name": "Webhook Báo cáo cuối ngày",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-bao-cao-ngay"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst rev = Number(b.totalRevenue || 0);\nconst exp = Number(b.totalExpenses || 0);\nreturn [{ json: { received: true, workflow: 'daily_revenue_summary', revenue: rev, expenses: exp, profit: rev - exp, safe_mode: b.safe_mode !== false, generatedAt: new Date().toISOString() } }];"
+      },
+      "id": "wf5-aggregate",
+      "name": "Tổng hợp Doanh thu · Chi phí · Lợi nhuận",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, workflow: 'daily_revenue_summary', revenue: $json.revenue, expenses: $json.expenses, profit: $json.profit } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "wf5-respond",
+      "name": "Phản hồi Xác nhận về NovaPop V4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Báo cáo cuối ngày": { "main": [[{ "node": "Tổng hợp Doanh thu · Chi phí · Lợi nhuận", "type": "main", "index": 0 }]] },
+    "Tổng hợp Doanh thu · Chi phí · Lợi nhuận": { "main": [[{ "node": "Phản hồi Xác nhận về NovaPop V4", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

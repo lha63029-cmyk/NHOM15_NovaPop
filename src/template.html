@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>NovaPop V4.0 Enterprise Ultimate · Digital Twin 3D & ERP</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="headLeft">
+  <button id="btnSidebarToggle" class="iconHeaderBtn" data-do="toggleSidebar" title="Thu gọn / Mở rộng thanh điều hướng (Sidebar)" aria-label="Thu gọn hoặc mở rộng thanh điều hướng"><i data-i="PanelLeft"></i></button>
+  <button id="brand" data-page="home" aria-label="NovaPop V4.0 Enterprise Ultimate">
+   <svg width="36" height="38" viewBox="0 0 42 44" aria-hidden="true"><rect x="4" y="6" width="33" height="34" rx="11" fill="#7047EB" transform="rotate(-10 20 22)"/><path fill="#fcfbff" d="M24 7 10 25h9l-3 12 15-20h-10z"/><circle cx="35" cy="6" r="5" fill="#FF4D9D" stroke="#fff" stroke-width="2"/><circle cx="39" cy="16" r="2.6" fill="#00D9FF"/></svg>
+   <span>Nova<em>Pop</em></span><b class="verBadge">V4.0</b>
+  </button>
+ </div>
+
+ <div class="globalSearchWrap">
+  <i data-i="Search"></i>
+  <input id="globalSearch" type="search" placeholder="Tìm nhanh đơn hàng, khách hàng, sản phẩm, nhân sự, hóa đơn…" autocomplete="off" aria-label="Tìm kiếm toàn hệ thống">
+  <div id="globalSearchResults" hidden></div>
+ </div>
+
+ <div class="headActions">
+  <div class="notifWrap">
+   <button id="notifBell" class="iconHeaderBtn" data-do="toggleNotifs" title="Trung tâm Thông báo thông minh" aria-label="Thông báo">
+    <i data-i="Bell"></i><span id="notifBadge" class="notifBadge" hidden>0</span>
+   </button>
+   <div id="notifPanel" hidden aria-label="Danh sách thông báo"></div>
+  </div>
+  <button id="btnAppTheme" class="iconHeaderBtn" data-do="toggleAppTheme" title="Chuyển Giao diện Sáng (Light) / Tối (Dark Mode)" aria-label="Chuyển Dark Mode hoặc Light Mode"><i data-i="Moon"></i></button>
+  <button id="btnFullTop" class="iconHeaderBtn fullTopBtn" data-do="fullscreenApp" title="Bật / Tắt chế độ Toàn màn hình thật sự (Phím F)" aria-label="Chế độ toàn màn hình"><i data-i="Maximize2"></i><span>Toàn màn hình</span></button>
+  <button id="btnVoiceTop" class="voiceCta on" data-do="toggleVoice" title="Bật / Tắt Giọng Nam AI Tiếng Việt"><i data-i="Volume2"></i><span id="voiceTopText">Giọng Nam AI</span><span class="voiceWave" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button id="btnPresentTop" class="presentCta" data-do="present" title="Chế độ Tự động Thuyết trình 3 / 5 / 10 phút + Phụ đề + Giọng AI"><i data-i="Video"></i><span>Thuyết trình</span></button>
+  <button id="btnRecordTop" class="recordCta" data-do="openVideoStudio" title="Studio Quay Video Review toàn bộ 14 chặng chức năng báo cáo thầy (Full HD + Phụ đề + Giọng AI / Micro)"><i data-i="Camera"></i><span>Quay Video</span></button>
+  <button id="create" class="primary" data-do="create"><i data-i="Plus"></i><span>Tạo đơn</span></button>
+  <button id="userPill" class="userPill" data-v4="openAccount" title="Tài khoản & Phân quyền RBAC"></button>
+  <button class="avatar" data-do="settings" title="Nhóm 15 · Cài đặt Giọng AI & Dữ liệu V3" aria-label="Thông tin và cài đặt">N15</button>
+ </div>
+</header>
+
+<div id="offlineLimitBanner" hidden>
+ <i data-i="Info"></i>
+ <span><b>Chế độ HTML Độc lập (Offline Demo):</b> Mô hình Digital Twin 3D và lưu trữ cục bộ LocalStorage vẫn hoạt động đầy đủ. Để dùng CSDL SQLite 22 bảng, đăng nhập RBAC 8 vai trò, 8 AI Agent, HRM/CRM/ERP và 5 Workflow n8n thực tế, vui lòng chạy <b>CHAY_NOVAPOP.bat</b> và mở <code>http://localhost:3015</code>.</span>
+</div>
+
+<div class="v4Shell">
+ <aside id="v4Sidebar" aria-label="Điều hướng phân hệ NovaPop V4.0">
+  <nav id="nav" aria-label="Chức năng"></nav>
+  <div class="sideFooter">
+   <button type="button" class="sideQuickBtn" data-v4="runDemo500" title="Chạy kịch bản Demo xuyên suốt 500 thùng (1 mã đơn duy nhất)">
+    <i data-i="Zap"></i><span>Demo 500 thùng</span>
+   </button>
+  </div>
+ </aside>
+
+ <main>
+  <section id="home">
+   <div id="metrics"></div>
+   <div id="columns">
+    <div id="stage" aria-label="Mô hình Khu Công nghiệp Thông minh 3D">
+     <div id="zoneBar">
+      <div class="barGroup hudHideable">
+       <div class="switch" id="zones"></div>
+       <div class="switch selectBox">
+        <select id="campusSelect" aria-label="Chọn nhanh góc nhìn & 7 khu công nghiệp">
+         <option value="">7 Khu & Góc nhìn…</option>
+         <option value="firstPerson">Góc nhìn thứ nhất (FPV)</option>
+         <option value="topDown">Góc nhìn từ trên cao (Top-Down)</option>
+         <option value="gate">Khu G · Cổng chính & Quảng trường</option>
+         <option value="office">Khu A · Tháp Trụ sở Tập đoàn 5 tầng</option>
+         <option value="officeF1">Khu A · Nội thất Tầng 1 (10 khu)</option>
+         <option value="officeF2">Khu A · Nội thất Tầng 2 (9 khu)</option>
+         <option value="officeF3">Khu A · Tầng 3 (Studio Media & BI)</option>
+         <option value="officeF4">Khu A · Tầng 4 (Chuỗi cung ứng & B2B)</option>
+         <option value="officeF5">Khu A · Tầng 5 (Phòng HĐQT & Sky Lounge)</option>
+         <option value="officeTower">Khu A · Toàn Tháp Tầng 3–5 & Trực thăng</option>
+         <option value="meeting">Khu A · Phòng Họp Ban Điều Hành (40 chỗ)</option>
+         <option value="line">Khu B · Nhà máy 3 Dây chuyền & Robot</option>
+         <option value="rawWarehouse">Khu C · Kho Nguyên vật liệu</option>
+         <option value="warehouse">Khu D · Kho Thành phẩm 4 tầng</option>
+         <option value="logistics">Khu E · Trung tâm Vận chuyển</option>
+         <option value="amenity">Khu F · Căn tin & Công viên</option>
+         <option value="parking">Khu G · Bãi xe & Trạm sạc EV</option>
+         <option value="cityAll">VN · Toàn cảnh Thành phố Việt Nam (380×320m)</option>
+         <option value="cityLandmark">VN · Tháp Landmark 81 & Quận Tài chính</option>
+         <option value="cityLake">VN · Hồ Sen, Tháp Rùa & Chợ Bến Thành</option>
+         <option value="cityRiver">VN · Sông Sài Gòn, Cầu Dây Văng & Đại lý</option>
+         <option value="cityMetro">VN · Ga Metro Trên cao & Khu Đô thị Bắc</option>
+        </select>
+       </div>
+      </div>
+      <div class="barGroup barRight">
+       <div class="switch hudHideable" id="sceneOpts">
+        <button data-do="toggleRoof" id="btnRoof" title="Ẩn / Hiện mái nhà (Ngoại thất / Nội thất)"><i data-i="Home"></i><span id="roofText">Mở mái</span></button>
+        <button data-do="splitFloor" id="btnSplit" title="Tách trọn 5 tầng Tháp Trụ sở để quan sát đồng thời T1–T5"><i data-i="Layers"></i><span>Tách 5T</span></button>
+        <button data-do="meetingToggle" id="btnMeeting" title="Triệu tập toàn bộ 40 nhân sự về Phòng Họp Tầng 2"><i data-i="Users"></i><span id="meetingText">Họp 40</span></button>
+        <button data-do="toggleMoodDeck" id="btnMood" title="Kích hoạt 6 Kịch bản Cảm xúc 3D sống động cho 40 NPC Chiikawa / Hachiware / Usagi"><i data-i="Sparkles"></i><span>Cảm xúc</span></button>
+        <button data-do="toggleCmdDeck" id="btnCmdNpc" title="Trung tâm Ra lệnh 40 NPC làm việc (1 chạm, gõ tiếng Việt, Micro, Chỉ điểm 3D & Zalo)"><i data-i="Radio"></i><span>Ra lệnh</span></button>
+        <button data-do="heliPatrol" id="btnHeli" title="Cho Trực thăng NovaPop cất cánh bay tuần tra 7 phân khu & bám theo"><i data-i="Navigation"></i><span class="optLbl">Trực thăng</span></button>
+        <button data-do="theme" id="btnTheme" title="Chế độ Ban ngày / Ban đêm trên nền 3D"><i data-i="Moon"></i><span id="themeText">Đêm</span></button>
+       </div>
+       <div class="moreWrap hudHideable">
+        <button data-do="toggleMoreTools" id="btnMoreTools" class="toolMenuBtn" title="Mở bảng công cụ 3D nâng cao (FPV, Top-Down, Bản đồ nhiệt, Biển tên, Xe tải, Sơ đồ Hội nhập, Chụp PNG, Đồ họa)"><i data-i="SlidersHorizontal"></i><span>Công cụ</span></button>
+        <div id="toolsPopover" hidden aria-label="Bảng công cụ 3D nâng cao">
+         <div class="popHead"><span>Điều khiển Digital Twin 3D</span><small>NovaPop V4.0</small></div>
+         <div class="popGrid">
+          <button type="button" data-do="projection" id="btnProj" class="sel"><i data-i="Cuboid"></i><span id="projText">3D Thật</span></button>
+          <button type="button" data-do="toggleHeatmap" id="btnHeatmap"><i data-i="AreaChart"></i><span>Bản đồ nhiệt 3D</span></button>
+          <button type="button" data-do="zone:firstPerson"><i data-i="Compass"></i><span>Góc nhìn FPV</span></button>
+          <button type="button" data-do="zone:topDown"><i data-i="Crosshair"></i><span>Từ trên cao</span></button>
+          <button type="button" data-do="toggleLabels" id="btnLabels" class="sel"><i data-i="Tag"></i><span>Biển tên &amp; Nhãn</span></button>
+          <button type="button" data-do="toggleCity" id="btnCity" class="sel" title="Hiện / Ẩn toàn bộ Thành phố Việt Nam 380×320m xung quanh công ty"><i data-i="Building2"></i><span>Thành phố VN</span></button>
+          <button type="button" data-do="followTruck" id="btnTruck"><i data-i="Truck"></i><span>Theo dõi Xe tải</span></button>
+          <button type="button" data-do="architecture" id="btnArch"><i data-i="Workflow"></i><span>Sơ đồ Hội nhập</span></button>
+          <button type="button" data-do="snapshot"><i data-i="Camera"></i><span>Chụp ảnh PNG</span></button>
+         </div>
+         <div class="popRow">
+          <label for="qualitySelect">Chất lượng đồ họa (30–60 FPS)</label>
+          <select id="qualitySelect" aria-label="Chế độ đồ họa">
+           <option value="low">Thấp (22 NPC · Nhẹ máy)</option>
+           <option value="medium">Trung bình (34 NPC · 4× MSAA)</option>
+           <option value="high">Cao · Full HD (40 NPC)</option>
+           <option value="ultra" selected>4K Sắc nét (40 NPC · Đầy đủ)</option>
+          </select>
+         </div>
+        </div>
+       </div>
+       <button data-do="toggleHud" id="btnHudQuick" class="iconbtn" title="Ẩn / Hiện toàn bộ nút nổi để xem trọn 100% 3D (Phím H)"><i data-i="Eye"></i></button>
+       <button data-do="fullscreen" id="full" class="fullStageBtn" title="Chế độ Toàn màn hình 100% (Phím F)"><i data-i="Maximize2"></i><span id="fullStageText">Toàn màn hình</span></button>
+      </div>
+     </div>
+     <div id="floorDock" class="hudHideable" aria-label="Chọn nhanh tầng Tháp Trụ sở 5 tầng" title="Bấm để cắt mái soi cận cảnh từng tầng T1–T5 (chấm sáng cyan là vị trí thang máy kính đang chạy)">
+      <span class="floorDockHead" id="elevReadout">TM · T1</span>
+      <button type="button" data-do="floor:all" data-fl="all" class="sel" title="Hiển thị đầy đủ cả 5 tầng & Trực thăng">5T</button>
+      <button type="button" data-do="floor:f5" data-fl="f5" title="Tầng 5 · Phòng Phó Chủ tịch HĐQT Bùi Duy Khánh & Sky Lounge">T5</button>
+      <button type="button" data-do="floor:f4" data-fl="f4" title="Tầng 4 · Chuỗi cung ứng Quốc tế & Đối tác B2B">T4</button>
+      <button type="button" data-do="floor:f3" data-fl="f3" title="Tầng 3 · Studio Media TVC & Trung tâm Dữ liệu BI">T3</button>
+      <button type="button" data-do="floor:f2" data-fl="f2" title="Tầng 2 · TGĐ Lê Hải Anh, Phòng Họp 40 chỗ & Trung tâm AI">T2</button>
+      <button type="button" data-do="floor:f1" data-fl="f1" title="Tầng 1 · Sảnh chính, Showroom 4 vị & Phòng Kinh doanh">T1</button>
+     </div>
+     <div id="followBar" hidden>
+      <span id="followText"></span>
+      <button type="button" data-do="stopMode" class="miniBtn ghost">Thoát</button>
+     </div>
+     <div id="moodDeck" hidden aria-live="polite">
+      <div class="presProgress"><div id="moodBar"></div></div>
+      <div class="presTextRow">
+       <span id="moodBadge" class="moodBadge"><i class="liveDot"></i><span id="moodBadgeText">7 Biểu cảm 3D</span></span>
+       <div class="presCopy">
+        <b id="moodTitle">KỊCH BẢN CẢM XÚC 40 NPC 3D (CHIIKAWA · HACHIWARE · USAGI)</b>
+        <span id="moodLiveDesc">— Chọn 1 trong 6 kịch bản tập thể để xem 40 nhân vật nhảy ăn mừng, chạy KPI, đổ mồ hôi, mời NovaPop hoặc chào Sếp!</span>
+       </div>
+       <button type="button" class="presClose" data-do="closeMoodDeck" title="Đóng bảng Kịch bản Cảm xúc (Phím Esc)"><i data-i="X"></i><span>Đóng</span></button>
+      </div>
+      <div class="moodGrid">
+       <button type="button" class="moodBtn" data-mood="celebrate_bonus" data-do="moodScenario:celebrate_bonus" title="Cả 40 NPC nhảy xoay 360° ăn mừng chốt đơn & thưởng nóng!">🎉 Chốt đơn / Thưởng</button>
+       <button type="button" class="moodBtn" data-mood="deadline_sprint" data-do="moodScenario:deadline_sprint" title="Toàn văn phòng tăng tốc x1.5 chạy KPI cháy máy!">🔥 Chạy Deadline</button>
+       <button type="button" class="moodBtn" data-mood="stock_alert" data-do="moodScenario:stock_alert" title="Khối Kho C/D & Nhà máy hốt hoảng kiểm kê khẩn cấp!">😰 Báo động kho</button>
+       <button type="button" class="moodBtn" data-mood="novapop_break" data-do="moodScenario:novapop_break" title="Cả công ty cầm lon NovaPop thư giãn vui vẻ & thả tim hồng!">☕ Mời NovaPop</button>
+       <button type="button" class="moodBtn" data-mood="boss_inspection" data-do="moodScenario:boss_inspection" title="TGĐ Lê Hải Anh đi vi hành — nhân viên bật dậy đứng nghiêm chào Sếp!">🫡 Sếp vi hành</button>
+       <button type="button" class="moodBtn" data-mood="wave_party" data-do="moodScenario:wave_party" title="40 nhân vật nhảy đồng diễn theo làn sóng siêu đáng yêu!">🥳 Tiệc nhảy sóng</button>
+       <button type="button" class="moodBtn reset" data-do="clearMood" title="Đưa toàn bộ 40 NPC về trạng thái làm việc bình thường"><i data-i="RotateCcw"></i><span>Bình thường</span></button>
+      </div>
+     </div>
+     <div id="npcCommandDeck" hidden aria-live="polite">
+      <div class="presProgress"><div id="cmdBar"></div></div>
+      <div class="presTextRow">
+       <span id="cmdStatusBadge" class="cmdBadge"><i class="liveDot"></i><span id="cmdStatusText">Sẵn sàng phát lệnh</span></span>
+       <div class="presCopy">
+        <b>TRUNG TÂM RA LỆNH 40 NPC 3D</b>
+        <span id="cmdLiveDesc">— Chọn đối tượng, bấm lệnh 1 chạm, gõ tiếng Việt, nói Micro, Chỉ điểm 3D hoặc nhắn /lenh từ Zalo Bot Nova AI</span>
+       </div>
+       <button type="button" class="presBtn" data-do="cmdHistory" title="Xem nhật ký mệnh lệnh đã phát (Web / Micro / Chỉ điểm 3D / Zalo)"><i data-i="History"></i><span>Nhật ký</span></button>
+       <button type="button" class="presClose" data-do="closeCmdDeck" title="Đóng bảng Ra lệnh NPC (Phím Esc)"><i data-i="X"></i><span>Đóng</span></button>
+      </div>
+      <form id="cmdNaturalForm" class="cmdInputRow">
+       <select id="cmdTargetSelect" class="meetSelect cmdTargetSel" aria-label="Chọn đối tượng nhân sự nhận lệnh" title="Chọn 1 NPC, 1 phòng ban hoặc toàn bộ 40 nhân sự"></select>
+       <input id="cmdNaturalInput" class="cmdInput" type="text" maxlength="160" placeholder="Gõ lệnh tiếng Việt (VD: Cho cả công ty đi ăn trưa / Bảo Đỗ Mỹ Linh kiểm kê kho)…" autocomplete="off">
+       <button type="submit" class="presBtn primary" title="Phát mệnh lệnh tiếng Việt tới NPC 3D"><i data-i="Send"></i><span>Phát lệnh</span></button>
+       <button type="button" id="btnCmdMic" class="presBtn accent" data-do="cmdVoice" title="Ra lệnh trực tiếp bằng Giọng nói tiếng Việt (Micro)"><i data-i="Volume2"></i><span id="cmdMicText">Nói lệnh</span></button>
+       <button type="button" id="btnPointCmd" class="presBtn" data-do="togglePointCmd" title="Bật chế độ Chỉ điểm: Bấm trực tiếp chuột lên mặt sân 3D để điều NPC chạy tới đúng chỗ đó"><i data-i="Crosshair"></i><span>Chỉ điểm 3D</span></button>
+      </form>
+      <div class="cmdQuickGrid">
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:overtime_factory"><i data-i="Factory"></i><span>Tăng ca SX</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:audit_warehouse"><i data-i="Warehouse"></i><span>Kiểm kê kho</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:dispatch_logistics"><i data-i="Truck"></i><span>Xuất hàng E</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:vip_reception"><i data-i="Store"></i><span>Tiếp VIP</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:urgent_meeting"><i data-i="Users"></i><span>Họp khẩn</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:security_patrol"><i data-i="Compass"></i><span>Tuần tra</span></button>
+       <button type="button" class="cmdQuickBtn" data-do="npcCmd:lunch_break"><i data-i="Coffee"></i><span>Ăn trưa F</span></button>
+       <button type="button" class="cmdQuickBtn reset" data-do="npcCmd:return_work"><i data-i="RotateCcw"></i><span>Về vị trí</span></button>
+      </div>
+     </div>
+     <div id="meetingDeck" hidden aria-live="polite">
+      <div class="presProgress"><div id="meetBar"></div></div>
+      <div class="presTextRow">
+       <span id="meetBadge" class="meetBadge"><i class="liveDot"></i><span id="meetCount">Có mặt: 0 / 40</span></span>
+       <span id="meetSpeakerPill" class="meetSpeaker" hidden></span>
+       <div class="presCopy">
+        <b id="meetTitle">HỌP GIAO BAN TOÀN CÔNG TY NOVAPOP</b>
+        <span id="meetDesc">— Chủ trì: TGĐ Lê Hải Anh · Phòng Họp Tầng 2 Khu A</span>
+       </div>
+      </div>
+      <div class="presBarRow">
+       <div class="presNav">
+        <select id="meetSelect" class="meetSelect" aria-label="Chọn 1 trong 8 kịch bản họp công ty" title="Chọn 1 trong 8 kịch bản họp doanh nghiệp">
+         <option value="allHands">1. Họp Giao ban Toàn công ty (40/40)</option>
+         <option value="executive">2. Họp Ban Điều hành & Trưởng phòng (12)</option>
+         <option value="urgentErp">3. Họp Khẩn Đơn hàng & Tồn kho BOM (40)</option>
+         <option value="production">4. Họp Sản xuất, BOM & QC / R&D (10)</option>
+         <option value="salesMarketing">5. Họp Kinh doanh, Marketing & 4 Mùa (12)</option>
+         <option value="financeN8n">6. Họp Tài chính, Công nợ & Hội nhập n8n (10)</option>
+         <option value="hrKpi">7. Họp Nhân sự, KPI & Phúc lợi (14)</option>
+         <option value="customerSummit">8. Hội nghị Khách hàng & 4 Đại lý (16)</option>
+        </select>
+        <button type="button" class="presBtn" id="btnMeetSpeak" data-do="meetingDialogue" title="Phát lại kịch bản hội thoại 3 lượt (TGĐ Lê Hải Anh & Trưởng phòng)"><i data-i="Volume2"></i><span>Phát biểu 3 lượt</span></button>
+       </div>
+       <div class="presNav">
+        <button type="button" class="presBtn accent" id="btnMeetGather" data-do="meetingGather" title="Tập hợp ngay toàn bộ nhân sự vào ghế họp trong 1 giây"><i data-i="Zap"></i><span>Tập hợp ngay</span></button>
+        <button type="button" class="presBtn primary" id="btnMeetAction" data-do="presDemoOrder" title="Thực thi ngay Nghị quyết cuộc họp trên hệ thống ERP"><i data-i="CheckCheck"></i><span id="meetActionText">Chạy đơn mẫu</span></button>
+        <button type="button" class="presBtn" data-do="meetingMinutes" title="Xuất Biên bản Nghị quyết cuộc họp vào Trợ lý AI Nova"><i data-i="FileText"></i><span>Biên bản AI</span></button>
+        <button type="button" class="presClose" data-do="meetingEnd" title="Kết thúc họp và giải tán nhân viên về bộ phận (Phím Esc)"><i data-i="X"></i><span>Kết thúc</span></button>
+       </div>
+      </div>
+     </div>
+     <div id="minimap" class="hudHideable" title="Bản đồ tổng thể 120×90m — Nhấn để di chuyển camera">
+      <div class="mmTitle"><span>SƠ ĐỒ 7 KHU</span><span>120×90M</span></div>
+      <button type="button" class="mmZone mmC" data-do="zone:rawWarehouse" title="Khu C · Kho Nguyên vật liệu">C · NVL</button>
+      <button type="button" class="mmZone mmB" data-do="zone:line" title="Khu B · Nhà máy 3 Dây chuyền & Robot">B · Nhà máy</button>
+      <button type="button" class="mmZone mmD" data-do="zone:warehouse" title="Khu D · Kho Thành phẩm 4 tầng">D · Kho TP</button>
+      <button type="button" class="mmZone mmA" data-do="zone:office" title="Khu A · Tháp Trụ sở Tập đoàn 5 tầng (19 khu)">A · Trụ sở 5T</button>
+      <button type="button" class="mmZone mmF" data-do="zone:amenity" title="Khu F · Sinh hoạt & Căn tin">F · Công viên</button>
+      <button type="button" class="mmZone mmE" data-do="zone:logistics" title="Khu E · Logistics & Bùng binh">E · Logistics</button>
+      <button type="button" class="mmZone mmG1" data-do="zone:gate" title="Khu G · Cổng chính & Quảng trường">G · Cổng chính</button>
+      <button type="button" class="mmZone mmG2" data-do="zone:parking" title="Khu G · Bãi xe & Trạm sạc EV">G · Bãi xe</button>
+     </div>
+     <canvas id="office" aria-label="Khu công nghiệp thông minh NovaPop 120m x 90m với 40 nhân viên NPC. Kéo để xoay 360 độ, cuộn để phóng to."></canvas>
+     <span id="hover" hidden></span>
+     <div id="loading"><span class="spinner"></span><b>Đang dựng NovaPop V4.0 Enterprise Ultimate (Digital Twin 3D · SQLite · 8 AI Agents · 40 NPC)…</b></div>
+     <div id="tools" class="hudHideable">
+      <div class="barGroup">
+       <div class="switch" id="playbar"></div>
+       <div class="switch" id="seasonBar" title="Chuyển thời tiết 4 mùa Xuân, Hạ, Thu, Đông & Mưa rào"></div>
+       <span id="clockPill" class="fpsPill" title="Đồng hồ thời gian mô phỏng">08:30</span>
+      </div>
+      <div class="barGroup">
+       <div class="fpsPill telemetryPill" title="Số nhân sự hoạt động & Tốc độ khung hình WebGL"><span id="npcPill">40 NPC</span><i class="sepDot"></i><span id="fpsPill">60 FPS</span></div>
+       <div class="switch zoom zoomSuite" title="Thu phóng siêu cận cảnh 40% → 5000% (Cuộn chuột, kéo thanh trượt hoặc phím + / - / 0)">
+        <button title="Thu nhỏ (-)" data-do="out"><i data-i="Minus"></i></button>
+        <input type="range" id="zoomSlider" class="zoomSlider" min="0" max="1000" step="5" value="190" aria-label="Thanh trượt thu phóng siêu cận cảnh 3D">
+        <button type="button" id="zoomPct" class="zoomPctBtn" title="Nhấn để đặt lại 100% toàn cảnh (Phím 0)" data-do="resetcam">100%</button>
+        <button title="Phóng to siêu cận (+)" data-do="in"><i data-i="Plus"></i></button>
+        <button title="Đặt lại vừa khung toàn cảnh" data-do="resetcam"><i data-i="Focus"></i></button>
+        <button id="btnFullZoom" class="fullZoomBtn" title="Chế độ Toàn màn hình 100% (Phím F)" data-do="fullscreen"><i data-i="Maximize2"></i></button>
+       </div>
+      </div>
+     </div>
+    </div>
+    <aside class="opsRail">
+     <div id="ops" class="panel"></div>
+     <button data-do="assistant" id="ai"><span class="aiMark"><i data-i="Sparkles"></i></span><span><b>Trợ lý AI Nova</b><small id="tip">Hỏi báo cáo CEO, tồn kho hoặc 8 AI Agent</small></span><i data-i="ChevronRight"></i></button>
+    </aside>
+   </div>
+   <footer><span><i data-i="MousePointer2"></i> NovaPop V4.0 Enterprise Ultimate · Digital Twin 3D · SQLite 22 Bảng · RBAC 8 Vai trò · 8 AI Agents · 5 n8n Workflows</span><button data-do="settings"><i data-i="Database"></i><span id="storage">SQLite Cục bộ & Sao lưu</span></button></footer>
+  </section>
+  <section id="other" hidden></section>
+ </main>
+</div>
+
+<div id="presentDeck" hidden aria-live="polite">
+ <div class="presProgress"><div id="presBar"></div></div>
+ <div class="presTextRow">
+  <span id="presBadge" class="presBadge">01 / 17</span>
+  <div class="presPace" title="Chọn tốc độ thuyết trình 3 phút / 5 phút / 10 phút">
+   <button type="button" data-do="presPace:3m" data-pace="3m">3p</button>
+   <button type="button" data-do="presPace:5m" data-pace="5m" class="sel">5p</button>
+   <button type="button" data-do="presPace:10m" data-pace="10m">10p</button>
+  </div>
+  <div class="presCopy">
+   <b id="presTitle"></b>
+   <span id="presDesc"></span>
+  </div>
+ </div>
+ <div id="presSubtitle" class="presSubtitle"></div>
+ <div class="presBarRow">
+  <div class="presNav">
+   <button type="button" class="presBtn" data-do="presentPrev" title="Phân cảnh trước (Phím ←)"><i data-i="ArrowLeft"></i><span>Trước</span></button>
+   <button type="button" class="presBtn" id="btnPresPause" data-do="presentPause" title="Tạm dừng / Tiếp tục (Phím Space)"><i data-i="Pause"></i><span>Dừng</span></button>
+   <button type="button" class="presBtn primary" id="btnPresNext" data-do="presentNext" title="Phân cảnh tiếp theo (Phím →)"><span id="presNextText">Tiếp</span><i data-i="ArrowRight"></i></button>
+  </div>
+  <div id="presDots" class="presDots"></div>
+  <div class="presNav">
+   <button type="button" class="presBtn accent" data-v4="runDemo500" title="Chạy kịch bản Demo xuyên suốt 500 thùng (1 mã đơn duy nhất)"><i data-i="Zap"></i><span>Demo 500th</span></button>
+   <button type="button" class="presBtn" data-do="presDemoOrder" title="Kích hoạt đơn hàng chạy trên mô hình 3D"><i data-i="Play"></i><span>Đơn 3D</span></button>
+   <button type="button" class="presIconBtn" id="btnPresVoice" data-do="toggleVoice" title="Bật / Tắt giọng MC AI thuyết minh"><i data-i="Volume2"></i></button>
+   <button type="button" class="presIconBtn" id="btnPresMini" data-do="presentMini" title="Ẩn / Hiện phụ đề & chữ thuyết minh"><i data-i="Info"></i></button>
+   <button type="button" class="presIconBtn" data-do="fullscreen" title="Toàn màn hình 3D"><i data-i="Maximize2"></i></button>
+   <button type="button" class="presClose" data-do="presentStop" title="Thoát chế độ Thuyết trình (Phím Esc)"><i data-i="X"></i><span>Thoát</span></button>
+  </div>
+ </div>
+</div>
+
+<div id="videoRecBar" hidden aria-live="polite">
+ <span class="recPulseDot" aria-hidden="true"></span>
+ <strong id="recTimer">00:00</strong>
+ <span id="recChapterInfo">Đang quay Video Review…</span>
+ <button type="button" id="btnRecPause" class="recBtn" data-do="recPause">⏸ Tạm dừng</button>
+ <button type="button" id="btnRecNext" class="recBtn" data-do="recNext">⏭ Tiếp</button>
+ <button type="button" class="recBtn stop" data-do="recStop">⏹ Dừng &amp; Lưu</button>
+</div>
+
+<div id="videoSubBanner" hidden aria-live="polite">
+ <div class="vidSubProg"><div id="vidSubFill"></div></div>
+ <div class="vidSubTop">
+  <span id="vidSubBadge" class="vidSubBadge">CHẶNG 01 / 14</span>
+  <b id="vidSubTitle"></b>
+ </div>
+ <div id="vidSubDesc" class="vidSubDesc"></div>
+</div>
+
+<div id="loginOverlay" hidden aria-modal="true" role="dialog" aria-label="Đăng nhập NovaPop V4.0"></div>
+<dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite" hidden></div>
+<script>/*SCRIPT*/</script>
+</body></html>

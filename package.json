@@ -1,0 +1,22 @@
+{
+  "name": "novapop-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Văn phòng AI 3D quản lý Công ty Cổ phần Nước giải khát NovaPop",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "bot:zalo": "node zalo_bot.mjs",
+    "test": "node --test tests/business.test.mjs tests/navigation_v2.test.mjs tests/campus_v3.test.mjs tests/enterprise_v4.test.mjs tests/zalo_bot.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}

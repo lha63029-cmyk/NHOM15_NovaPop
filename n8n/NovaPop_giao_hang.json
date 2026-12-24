@@ -1,0 +1,54 @@
+{
+  "name": "NovaPop · Đối soát đơn đã giao",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "0a9e5517-3379-419e-8a94-71d35c24776c",
+      "name": "Nhận đơn NovaPop",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "36941549-e5e0-47e3-826a-0009d0832125",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "novapop-giao-hang",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "c9c5ff9f-1b81-43ee-b12d-e0a801302f93",
+      "name": "Phân loại công nợ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        270,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const o = $input.first().json.body;\nif (!o || o.event !== 'order.delivered' || !Number.isInteger(o.quantity) || o.quantity < 1 || !Number.isFinite(o.amount) || o.amount <= 0 || typeof o.paid !== 'boolean') throw new Error('Sai dữ liệu giao hàng');\nreturn [{json:{received: true, id:o.id, product:o.product, quantity:o.quantity, revenue:o.amount, outstanding:o.paid ? 0 : o.amount, status:o.paid ? 'Đã thu tiền' : 'Cần thu tiền', date:o.deliveredAt}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Nhận đơn NovaPop": {
+      "main": [
+        [
+          {
+            "node": "Phân loại công nợ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

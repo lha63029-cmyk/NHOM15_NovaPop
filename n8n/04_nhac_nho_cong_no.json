@@ -1,0 +1,42 @@
+{
+  "name": "NovaPop WF4 - Nhắc nhở công nợ đến hạn (Gmail / Zalo OA)",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "novapop-nhac-cong-no", "responseMode": "responseNode", "options": {} },
+      "id": "wf4-webhook",
+      "name": "Webhook Nhắc công nợ",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "webhookId": "novapop-nhac-cong-no"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn [{ json: { received: true, workflow: 'debt_reminder', totalDebt: b.totalDebt || b.amount || 0, safe_mode: b.safe_mode !== false, messageDraft: `Kính gửi Quý Đại lý, hóa đơn công nợ NovaPop đang đến hạn thanh toán.`, processedAt: new Date().toISOString() } }];"
+      },
+      "id": "wf4-prepare",
+      "name": "Soạn thông báo Nhắc công nợ (Safe Mode)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, received: true, workflow: 'debt_reminder', totalDebt: $json.totalDebt, safe_mode: $json.safe_mode } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "wf4-respond",
+      "name": "Phản hồi về NovaPop V4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [790, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Nhắc công nợ": { "main": [[{ "node": "Soạn thông báo Nhắc công nợ (Safe Mode)", "type": "main", "index": 0 }]] },
+    "Soạn thông báo Nhắc công nợ (Safe Mode)": { "main": [[{ "node": "Phản hồi về NovaPop V4", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

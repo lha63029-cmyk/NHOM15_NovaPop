@@ -1,0 +1,19 @@
+# Secrets & Dependencies (TUYỆT ĐỐI không đẩy Zalo Bot Token hay node_modules lên GitHub)
+.env
+.env.local
+**/.env
+node_modules/
+**/node_modules/
+
+# Large media & local archives (Video báo cáo nộp qua link Google Drive trong README.md)
+*.mp4
+*.zip
+
+# Runtime SQLite temporary files & backups
+data/*.db-wal
+data/*.db-shm
+data/backups/
+
+# OS files
+.DS_Store
+Thumbs.db
